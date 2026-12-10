@@ -1,0 +1,31 @@
+<p align="center"><img src="Docs/Assets/cresttap.svg" width="72" alt="CrestTap waveform with a highlighted sample peak"></p>
+<h1 align="center">CrestTap</h1>
+<p align="center"><a href="Package.swift"><img src="https://img.shields.io/badge/Swift%20tools-6.2-orange" alt="Swift tools 6.2"></a> <a href="Package.swift"><img src="https://img.shields.io/badge/platforms-iOS%2017%2B%20%7C%20macOS%2014%2B-blue" alt="iOS 17 and macOS 14 or later"></a></p>
+
+Measure the peak of a mono audio block and detect samples that reach digital full scale.
+
+```swift
+import CrestTap
+
+let reading = Meter.read([-0.25, -1.0, 0.5])
+print(reading.peak, reading.reachesFullScale) // 1.0 true
+```
+
+Pass linear Float32 PCM. Empty input yields a valid zero peak. Any NaN or infinity invalidates the whole block and preserves its frame count. Values above 1.0 remain measurable. Each call accepts up to `UInt32.max` samples, and the buffer overload borrows storage only for that call.
+
+### Integrate
+
+Link the **CrestTap** Swift package product. In an Xcode consumer select **C++ / Objective-C++** interoperability and the **C++20** language dialect. In a Swift package use `.interoperabilityMode(.Cxx)` on the importing target and `cxxLanguageStandard: .cxx20` on the package.
+
+A C consumer can link **CrestC**, include `CrestC.h`, and call `crest_measure_v1`. The implementation links against the platform C++ runtime.
+
+### Test
+
+With Xcode 26.3 selected, run these commands from the repository root on macOS:
+
+```sh
+xcrun swift test -j 2
+sh Scripts/test-c-abi.sh
+```
+
+The Swift tests exercise the public API. The second command compiles an independent C11 caller and links it to the C++20 implementation. Both run on the host without an iOS simulator.

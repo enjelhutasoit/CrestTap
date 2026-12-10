@@ -1,0 +1,5 @@
+module CrestCore {
+    requires cplusplus
+    header "Meter.hpp"
+    export *
+}
