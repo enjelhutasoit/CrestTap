@@ -25,6 +25,7 @@ let package = Package(
         .testTarget(
             name: "CrestTapTests",
             dependencies: ["CrestTap"],
+            resources: [.copy("Fixtures")],
             swiftSettings: [.interoperabilityMode(.Cxx)]
         )
     ],
