@@ -1,6 +1,6 @@
 <p align="center"><img src="Docs/Assets/cresttap.svg" width="72" alt="CrestTap waveform with a highlighted sample peak"></p>
 <h1 align="center">CrestTap</h1>
-<p align="center"><a href="Package.swift"><img src="https://img.shields.io/badge/Swift%20tools-6.2-orange" alt="Swift tools 6.2"></a> <a href="Package.swift"><img src="https://img.shields.io/badge/platforms-iOS%2017%2B%20%7C%20macOS%2014%2B-blue" alt="iOS 17 and macOS 14 or later"></a></p>
+<p align="center"><a href="https://github.com/enjelhutasoit/CrestTap/actions/workflows/verify.yml"><img src="https://github.com/enjelhutasoit/CrestTap/actions/workflows/verify.yml/badge.svg?branch=main" alt="CrestTap verification on main"></a> <a href="Package.swift"><img src="https://img.shields.io/badge/Swift%20tools-6.2-orange" alt="Swift tools 6.2"></a> <a href="Package.swift"><img src="https://img.shields.io/badge/platforms-iOS%2017%2B%20%7C%20macOS%2014%2B-blue" alt="iOS 17 and macOS 14 or later"></a></p>
 
 Find which parts of a local audio file reach digital full scale, or measure a mono PCM block in Swift.
 
@@ -51,3 +51,10 @@ sh Scripts/test-c-abi.sh
 ```
 
 The Swift tests exercise the public API. The second command compiles an independent C11 caller and links it to the C++20 implementation. Both run on the host without an iOS simulator.
+
+GitHub Actions also runs the CLI against a generated stereo WAV and a corrupt file, then compiles the iOS demo for a generic iPhone destination. To run the same CLI check locally:
+
+```sh
+xcrun swift build -j 2 --product cresttap
+python3 Scripts/test-cli.py "$(xcrun swift build --show-bin-path)/cresttap"
+```
