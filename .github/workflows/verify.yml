@@ -32,6 +32,9 @@ jobs:
       - name: Test the C interface
         run: sh Scripts/test-c-abi.sh
 
+      - name: Run Swift consumer of the C interface
+        run: xcrun swift run --package-path Hosts/CTestHost -j 2 CrestTapCTestHost "$PWD/Tests/CrestTapTests/Fixtures/meter-cases.txt"
+
       - name: Run package tests on macOS
         run: xcrun swift test -j 2
 
