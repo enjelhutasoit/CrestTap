@@ -27,10 +27,13 @@ public enum FileAnalyzer {
 
         onSampleRate(file.processingFormat.sampleRate)
         var startFrame: Int64 = 0
-        while true {
-            try file.read(into: buffer, frameCount: blockSize)
+        let totalFrames = file.length
+        while startFrame < totalFrames {
+            let remaining = totalFrames - startFrame
+            let requested = AVAudioFrameCount(min(Int64(blockSize), remaining))
+            try file.read(into: buffer, frameCount: requested)
             let count = Int(buffer.frameLength)
-            guard count > 0 else { return }
+            guard count > 0 else { throw CocoaError(.fileReadCorruptFile) }
             guard let firstChannel = buffer.floatChannelData?[0] else {
                 throw CocoaError(.fileReadUnknown)
             }
