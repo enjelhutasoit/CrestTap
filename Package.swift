@@ -6,7 +6,8 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "CrestTap", targets: ["CrestTap"]),
-        .library(name: "CrestC", targets: ["CrestC"])
+        .library(name: "CrestC", targets: ["CrestC"]),
+        .executable(name: "cresttap", targets: ["CrestCLI"])
     ],
     targets: [
         .target(name: "CrestCore"),
@@ -14,6 +15,11 @@ let package = Package(
         .target(
             name: "CrestTap",
             dependencies: ["CrestCore"],
+            swiftSettings: [.interoperabilityMode(.Cxx)]
+        ),
+        .executableTarget(
+            name: "CrestCLI",
+            dependencies: ["CrestTap"],
             swiftSettings: [.interoperabilityMode(.Cxx)]
         ),
         .testTarget(
