@@ -2,6 +2,20 @@ import CrestTap
 import XCTest
 
 final class MeterTests: XCTestCase {
+    func testSharedConsumerFixtures() throws {
+        let url = try XCTUnwrap(Bundle.module.url(forResource: "meter-cases", withExtension: "txt", subdirectory: "Fixtures"))
+        let text = try String(contentsOf: url, encoding: .utf8)
+        for row in text.split(whereSeparator: \.isNewline) {
+            let fields = row.components(separatedBy: "|")
+            guard fields.count == 4 else { return XCTFail("Invalid fixture: \(row)") }
+            let samples = try fields[0].split(separator: ",").map { try XCTUnwrap(Float($0)) }
+            let reading = Meter.read(samples)
+            XCTAssertEqual(reading.peak, try XCTUnwrap(Float(fields[1])), String(row))
+            XCTAssertEqual(reading.frames, try XCTUnwrap(UInt32(fields[2])), String(row))
+            XCTAssertEqual(reading.isValid, fields[3] == "0", String(row))
+        }
+    }
+
     func testFiniteBlocksPreserveMagnitudeAndUseAnInclusiveThreshold() {
         let cases: [([Float], Float, Bool)] = [
             ([], 0, false),
