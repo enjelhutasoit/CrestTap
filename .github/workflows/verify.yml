@@ -1,0 +1,49 @@
+name: Verify CrestTap
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check installed Apple toolchain
+        run: |
+          xcodebuild -version
+          xcrun swift --version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Test the C interface
+        run: sh Scripts/test-c-abi.sh
+
+      - name: Run package tests on macOS
+        run: xcrun swift test -j 2
+
+      - name: Verify CLI output
+        run: |
+          xcrun swift build -j 2 --product cresttap
+          cli="$(xcrun swift build --show-bin-path)/cresttap"
+          "$cli" --self-test
+          python3 Scripts/test-cli.py "$cli"
+
+      - name: Build iOS demo
+        run: |
+          xcodebuild -project CrestTap.xcodeproj -scheme CrestTapDemo \
+            -configuration Debug -destination 'generic/platform=iOS' \
+            -jobs 2 CODE_SIGNING_ALLOWED=NO build
