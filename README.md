@@ -2,7 +2,7 @@
 <h1 align="center">CrestTap</h1>
 <p align="center"><a href="Package.swift"><img src="https://img.shields.io/badge/Swift%20tools-6.2-orange" alt="Swift tools 6.2"></a> <a href="Package.swift"><img src="https://img.shields.io/badge/platforms-iOS%2017%2B%20%7C%20macOS%2014%2B-blue" alt="iOS 17 and macOS 14 or later"></a></p>
 
-Measure the peak of a mono audio block and detect samples that reach digital full scale.
+Find which parts of a local audio file reach digital full scale, or measure a mono PCM block in Swift.
 
 ```swift
 import CrestTap
@@ -12,6 +12,17 @@ print(reading.peak, reading.reachesFullScale) // 1.0 true
 ```
 
 Pass linear Float32 PCM. Empty input yields a valid zero peak. Any NaN or infinity invalidates the whole block and preserves its frame count. Values above 1.0 remain measurable. Each call accepts up to `UInt32.max` samples, and the buffer overload borrows storage only for that call.
+
+### Analyze a file on macOS
+
+```sh
+xcrun swift run -j 2 cresttap analyze "/path/to/recording.wav"
+xcrun swift run -j 2 cresttap --self-test
+```
+
+The CLI writes one tab-separated row per block of up to 256 frames. Columns are zero-based start frame, frame count, linear sample peak, and status (`below`, `full-scale`, or `invalid`). For multichannel files it measures only the first channel. A decoding error goes to stderr and returns a nonzero exit status. Rows emitted before the error describe the decoded prefix.
+
+Swift clients can stream the same readings with `try FileAnalyzer.analyze(url) { startFrame, reading in … }`. Analysis runs synchronously on the calling thread.
 
 ### Integrate
 
