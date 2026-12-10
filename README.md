@@ -58,3 +58,9 @@ GitHub Actions also runs the CLI against a generated stereo WAV and a corrupt fi
 xcrun swift build -j 2 --product cresttap
 python3 Scripts/test-cli.py "$(xcrun swift build --show-bin-path)/cresttap"
 ```
+
+The standalone Swift package in `Hosts/CTestHost` links only the `CrestC` product and uses the default Swift importer. Run it against the same readings exercised by the Swift API tests:
+
+```sh
+xcrun swift run --package-path Hosts/CTestHost -j 2 CrestTapCTestHost "$PWD/Tests/CrestTapTests/Fixtures/meter-cases.txt"
+```
