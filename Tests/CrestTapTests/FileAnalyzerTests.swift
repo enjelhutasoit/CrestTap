@@ -17,7 +17,9 @@ final class FileAnalyzerTests: XCTestCase {
         let original = try Data(contentsOf: file)
         var starts: [Int64] = []
         var readings: [PeakReading] = []
-        try FileAnalyzer.analyze(file) { start, reading in
+        var sampleRates: [Double] = []
+        try FileAnalyzer.analyze(file, onSampleRate: { sampleRates.append($0) }) { start, reading in
+            XCTAssertEqual(sampleRates, [48_000])
             starts.append(start)
             readings.append(reading)
         }
