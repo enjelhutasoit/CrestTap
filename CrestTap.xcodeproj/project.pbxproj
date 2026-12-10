@@ -1,0 +1,193 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		7D1043473D55BFA90E8530D3 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = CrestTapDemo.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = PBXGroup;
+			children = (7D1043473D55BFA90E8530D3);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0037DC0AB61D58E40D808A1E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CrestTapApp.swift;
+			sourceTree = "<group>";
+		};
+		974D833371E21AC0CC228E01 = {
+			isa = PBXBuildFile;
+			fileRef = 0037DC0AB61D58E40D808A1E;
+		};
+		C053D3F27BBC8B5FA17796F5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FileReport.swift;
+			sourceTree = "<group>";
+		};
+		7D53C89A78DB84FC8C654384 = {
+			isa = PBXBuildFile;
+			fileRef = C053D3F27BBC8B5FA17796F5;
+		};
+		5356C1A3C9A80E199241940E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MeterView.swift;
+			sourceTree = "<group>";
+		};
+		CE1F9EB7A6702FF5985509D1 = {
+			isa = PBXBuildFile;
+			fileRef = 5356C1A3C9A80E199241940E;
+		};
+		86DD1CF45142E904CB2E99C2 = {
+			isa = PBXGroup;
+			children = (0037DC0AB61D58E40D808A1E, C053D3F27BBC8B5FA17796F5, 5356C1A3C9A80E199241940E);
+			path = Hosts/iOS;
+			sourceTree = "<group>";
+		};
+		DC76E9F0C0006E8F919E0C51 = {
+			isa = PBXGroup;
+			children = (86DD1CF45142E904CB2E99C2, FBDC4F23F93125BBEEAE800C);
+			sourceTree = "<group>";
+		};
+		582681C2EAE02B3F3D399C0C = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		00299A408DC3498A3CD7BAE6 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = CrestTap;
+		};
+		4F0AA52D656A3D75867F784B = {
+			isa = PBXBuildFile;
+			productRef = 00299A408DC3498A3CD7BAE6;
+		};
+		BCE16DD0260827ECF338C787 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (974D833371E21AC0CC228E01, 7D53C89A78DB84FC8C654384, CE1F9EB7A6702FF5985509D1);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7561BFB015D8F536760CB671 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (4F0AA52D656A3D75867F784B);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7082CC0B6FC1282FCEABD07A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enjelhutasoit.CrestTapDemo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CrestTap;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				CODE_SIGN_STYLE = Automatic;
+			};
+			name = Debug;
+		};
+		639A7CA24D39909E713B47F7 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enjelhutasoit.CrestTapDemo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = CrestTap;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				CODE_SIGN_STYLE = Automatic;
+			};
+			name = Release;
+		};
+		F497FD0CF9CA1625C4A860DE = {
+			isa = XCConfigurationList;
+			buildConfigurations = (7082CC0B6FC1282FCEABD07A, 639A7CA24D39909E713B47F7);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0E8A3AD980EC179856012B7E = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F497FD0CF9CA1625C4A860DE;
+			buildPhases = (BCE16DD0260827ECF338C787, 7561BFB015D8F536760CB671);
+			buildRules = ();
+			dependencies = ();
+			name = CrestTapDemo;
+			packageProductDependencies = (00299A408DC3498A3CD7BAE6);
+			productName = CrestTapDemo;
+			productReference = 7D1043473D55BFA90E8530D3;
+			productType = "com.apple.product-type.application";
+		};
+		89E1FD6268CC0F221A2BE178 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_VERSION = 6.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+			};
+			name = Debug;
+		};
+		E6DE6C99132752C914FEF632 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_VERSION = 6.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		49EA05A46B1A86EA7E413B43 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (89E1FD6268CC0F221A2BE178, E6DE6C99132752C914FEF632);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = 49EA05A46B1A86EA7E413B43;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = DC76E9F0C0006E8F919E0C51;
+			packageReferences = (582681C2EAE02B3F3D399C0C);
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (0E8A3AD980EC179856012B7E);
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

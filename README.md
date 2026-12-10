@@ -24,6 +24,17 @@ The CLI writes one tab-separated row per block of up to 256 frames. Columns are 
 
 Swift clients can stream the same readings with `try FileAnalyzer.analyze(url) { startFrame, reading in … }`. Analysis runs synchronously on the calling thread.
 
+### Open a recording on iOS
+
+Open `CrestTap.xcodeproj` in Xcode 26.3, select the **CrestTapDemo** scheme and run on an iOS 17+ device or installed simulator. Tap **Choose audio file**. The report shows the first channel’s maximum linear sample peak, total full-scale block count and the latest 100 hit positions in frames and seconds. Each timestamp marks the start of its block.
+
+To compile for iPhone without a simulator or signing:
+
+```sh
+xcodebuild -project CrestTap.xcodeproj -scheme CrestTapDemo -configuration Debug \
+  -destination 'generic/platform=iOS' -jobs 2 CODE_SIGNING_ALLOWED=NO build
+```
+
 ### Integrate
 
 Link the **CrestTap** Swift package product. In an Xcode consumer select **C++ / Objective-C++** interoperability and the **C++20** language dialect. In a Swift package use `.interoperabilityMode(.Cxx)` on the importing target and `cxxLanguageStandard: .cxx20` on the package.
